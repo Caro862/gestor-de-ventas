@@ -1,0 +1,161 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-color: #f4f6f8;
+  color: #333;
+  padding: 15px;
+}
+
+/* 1. Encabezado adaptable */
+.encabezado {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.acciones-globales {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap; /* Permite que los botones bajen si no caben */
+}
+
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  flex: 1; /* En celular toman el ancho disponible */
+  text-align: center;
+}
+
+.btn--principal {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn--secundario {
+  background-color: #6c757d;
+  color: white;
+}
+
+.panel-formulario form {
+  display: flex;
+  flex-direction: column; /* En pantallas chicas va todo en vertical */
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.panel-formulario input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 100%;
+}
+
+.tablero {
+  display: grid;
+  grid-template-columns: 1fr; /* Por defecto 1 columna para celulares */
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.columna {
+  background-color: #ebecf0;
+  padding: 15px;
+  border-radius: 6px;
+  min-height: 200px;
+}
+
+.columna__encabezado {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.tarjeta {
+  background: white;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: border-color 0.2s ease;
+}
+
+.tarjeta__acciones {
+  display: flex;
+  gap: 5px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.tarjeta__acciones button {
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid #ddd;
+  background: #f8f9fa;
+  border-radius: 3px;
+}
+
+#notificaciones {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  left: 20px; /* Ocupa todo el ancho en celulares */
+  text-align: center;
+  background-color: #007bff;
+  color: white;
+  padding: 12px;
+  border-radius: 4px;
+  display: none;
+  z-index: 1000;
+}
+
+footer {
+  text-align: center;
+  margin-top: 20px;
+  color: #777;
+}
+/* Tablets y Pantallas Mediana (más de 600px) */
+@media (min-width: 600px) {
+  .encabezado {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .btn {
+    flex: initial; /* Vuelven a su tamaño normal */
+  }
+
+  .panel-formulario form {
+    flex-direction: row; /* El formulario se pone en horizontal */
+  }
+
+  .panel-formulario input[type="text"] {
+    flex-grow: 1;
+  }
+
+  #notificaciones {
+    left: auto;
+    width: auto;
+  }
+}
+
+@media (min-width: 900px) {
+  body {
+    padding: 30px;
+  }
+
+  .tablero {
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas en escritorio */
+  }
+}

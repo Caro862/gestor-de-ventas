@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de ventas T&G</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- estructura principal del DOM -->
+  <div class="linea-flujo" aria-hidden="true"></div>
+  <!-- encabezado -->
+  <header class="encabezado">
+    <div class="marca">
+      <span class="marca__icono">T&G CREACIONES</span>
+      <div>
+        <h1>Ventas</h1>
+        <p>Administra y sigue el progreso de tus ventas</p>
+      </div>
+    </div>
+    <!-- botones de acciones globales -->
+    <div class="acciones-globales">
+      <button id="btn-cargar-api" class="btn btn--secundario" type="button">Facturación</button>
+      <button id="btn-limpiar" class="btn btn--secundario" type="button">Limpiar tablero</button>
+    </div>
+  </header>
+  <!-- formulario de ingreso -->
+  <section class="panel-formulario">
+    <form id="form-tarea" autocomplete="off">
+      <input
+        id="input-descripcion"
+        type="text"
+        placeholder="¿Qué hay que hacer?"
+        maxlength="120"
+        required
+      >
+      <!-- CAMBIO AGREGADO: Campo para el monto numérico -->
+      <input 
+        id="input-monto" 
+        type="number" 
+        placeholder="Monto ($)" 
+        min="0" 
+        step="0.01" 
+        required
+      >
+      <input id="input-fecha-limite" type="datetime-local" title="Fecha límite (opcional)">
+      <button class="btn btn--principal" type="submit">Agregar venta</button>
+    </form>
+  </section>
+  <!-- tablero de tareas -->
+  <main class="tablero">
+    <section class="columna" data-columna="pendiente">
+      <div class="columna__encabezado">
+        <span class="columna__titulo"><span class="punto"></span>Pendiente</span>
+        <span class="contador">0</span>
+      </div>
+      <div class="lista-tareas"></div>
+    </section>
+
+    <section class="columna" data-columna="en-progreso">
+      <div class="columna__encabezado">
+        <span class="columna__titulo"><span class="punto"></span>En progreso</span>
+        <span class="contador">0</span>
+      </div>
+      <div class="lista-tareas"></div>
+    </section>
+
+    <section class="columna" data-columna="completada">
+      <div class="columna__encabezado">
+        <span class="columna__titulo"><span class="punto"></span>Completada</span>
+        <span class="contador">0</span>
+      </div>
+      <div class="lista-tareas"></div>
+    </section>
+  </main>
+
+  <div id="notificaciones" aria-live="polite"></div>
+
+  <footer>Created by Carolina Tello </footer>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
